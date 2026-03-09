@@ -1,0 +1,337 @@
+**Prompt for AI Website Builder (Lovable / similar tools)**
+
+Build a **minimalistic blood donation web application** with a clean **hospital-themed UI/UX**, designed for clarity, accessibility, and ease of use. The website must use **Firebase (Firestore + Authentication)** as the backend database and authentication service.
+
+The application should include the following pages, components, and functionality.
+
+---
+
+## 1. General Requirements
+
+Design Style:
+
+* Minimalistic hospital/medical theme
+* Colors: white, light grey, medical blue, and subtle red accents
+* Clean typography and clear spacing
+* Mobile-first responsive design
+* Simple navigation and highly accessible UI
+
+Tech Stack:
+
+* Frontend: Modern web stack (React / Next.js preferred)
+* Backend: Firebase
+* Database: Firebase Firestore
+* Authentication: Firebase Authentication (for admin login)
+* Hosting ready for deployment
+
+Navigation Bar:
+
+* Logo / Site Name
+* Home
+* Donate Blood
+* Request Blood
+* FAQ
+* Admin Login
+
+---
+
+# 2. Homepage
+
+Create a welcoming homepage that includes:
+
+Hero Section:
+
+* Title: "Donate Blood, Save Lives"
+* Subtitle explaining the importance of blood donation
+* Two call-to-action buttons:
+
+  * "Donate Blood"
+  * "Request Blood"
+
+Sections:
+
+1. How It Works
+
+   * Step 1: Register as a donor
+   * Step 2: Patient requests blood
+   * Step 3: Admin verifies and connects
+
+2. Why Donate Blood
+
+   * Short informative cards
+
+3. Quick Statistics (optional)
+
+   * Registered donors
+   * Requests fulfilled
+
+4. Footer
+
+   * Contact info
+   * Quick links
+   * FAQ link
+
+---
+
+# 3. Blood Donation Form (Donor Registration)
+
+Create a form for donors with the following fields:
+
+Fields:
+
+* Name (text)
+* Age (number)
+* Sex (dropdown: Male / Female / Other)
+* Blood Type (dropdown: A+, A-, B+, B-, AB+, AB-, O+, O-)
+* City (text)
+* Phone Number (text / tel)
+
+Buttons:
+
+* Submit
+* Reset
+
+Functionality:
+
+* Validate required fields
+* On submission:
+
+  * Store data in Firebase Firestore collection called **donors**
+
+Firestore Schema Example:
+
+```
+donors
+{
+  name,
+  age,
+  sex,
+  bloodType,
+  city,
+  phone,
+  approved: false,
+  createdAt
+}
+```
+
+---
+
+# 4. Blood Request Form (Patient Request)
+
+Create a form to request blood with these fields:
+
+Fields:
+
+* Patient Name
+* Hospital Name
+* Blood Type
+* Units Needed
+* Contact Number
+* Notes (textarea)
+
+Buttons:
+
+* Submit Request
+
+Functionality:
+
+* Validate required fields
+* Save data to Firebase Firestore collection **requests**
+
+Firestore Schema Example:
+
+```
+requests
+{
+  patientName,
+  hospitalName,
+  bloodType,
+  unitsNeeded,
+  contactNumber,
+  notes,
+  approved: false,
+  createdAt
+}
+```
+
+---
+
+# 5. Admin Login Page
+
+Create a secure login page for admins.
+
+Fields:
+
+* Admin Email
+* Password
+
+Functionality:
+
+* Use Firebase Authentication
+* Only authenticated admins can access the admin panel
+* Redirect to admin dashboard after login
+
+---
+
+# 6. Admin Panel (Dashboard)
+
+Create a clean admin dashboard with sidebar navigation.
+
+Sidebar Menu:
+
+* Dashboard
+* Donor Approvals
+* Request Approvals
+* About Section Editor
+* Logout
+
+Dashboard Overview:
+
+* Total donors
+* Total requests
+* Approved donors
+* Approved requests
+
+---
+
+# 7. Donor Approval (Admin)
+
+Admin should see a **list of donor registrations**.
+
+Table Fields:
+
+* Name
+* Age
+* Blood Type
+* City
+* Phone
+* Status
+* Action Buttons
+
+Actions:
+
+* Approve Donor
+* Reject / Delete
+
+When approved:
+
+```
+approved = true
+```
+
+---
+
+# 8. Blood Request Approval (Admin)
+
+Admin should see **all blood requests**.
+
+Table Fields:
+
+* Patient Name
+* Hospital
+* Blood Type
+* Units Needed
+* Contact Number
+* Notes
+* Status
+
+Actions:
+
+* Approve Request
+* Reject Request
+
+When approved:
+
+* Request becomes visible in **Approved Requests list**
+* Admin can match donors manually
+
+---
+
+# 9. About Section (Editable by Admin)
+
+Create an **About section** editable by admin.
+
+Admin can update:
+
+* Organization description
+* Mission statement
+* Contact information
+
+Store this content in Firebase:
+
+```
+about
+{
+  title,
+  description,
+  contactEmail,
+  contactPhone
+}
+```
+
+Frontend should dynamically load this content.
+
+---
+
+# 10. FAQ Page
+
+Create a clean FAQ page with collapsible sections.
+
+Example Questions:
+
+* Who can donate blood?
+* How often can someone donate?
+* Is blood donation safe?
+* How are donors contacted?
+* What happens after a request is submitted?
+
+Use an accordion-style UI.
+
+---
+
+# 11. Firebase Structure
+
+Collections:
+
+```
+donors
+requests
+about
+admins
+```
+
+Fields must include timestamps and approval status.
+
+---
+
+# 12. UI/UX Requirements
+
+* Clean hospital-style design
+* Minimalistic card layouts
+* Accessible forms
+* Clear success/error messages
+* Smooth transitions
+* Responsive for mobile/tablet/desktop
+
+---
+
+# 13. Extra Features (Optional but Recommended)
+
+* Search donors by blood type and city
+* Filter requests by blood type
+* Email notification (future upgrade)
+* Dark/light mode toggle
+
+---
+
+# Final Deliverable
+
+Generate:
+
+* Full frontend UI
+* Firebase integration
+* Admin authentication
+* CRUD operations for donors and requests
+* Clean and modern hospital-themed design
+* Fully responsive layout
+* Well-structured codebase ready for deployment.
